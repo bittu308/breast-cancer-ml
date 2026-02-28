@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Breast Cancer Prediction Model</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f4f6f9;
+        }
+
+        .feature-row {
+            display: flex;
+            overflow-x: auto;
+            gap: 10px;
+            padding-bottom: 10px;
+        }
+
+        .feature-row input {
+            min-width: 140px;
+        }
+
+        .result-card {
+            margin-top: 30px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container mt-4">
+
+    <!-- Title -->
+    <h1 class="text-center mb-4">
+        Breast Cancer Prediction Model
+    </h1>
+
+    <!-- Healthcare Banner Image -->
+    <div class="mb-4">
+        <img src="https://images.unsplash.com/photo-1580281658629-3a37d9c3b60d?auto=format&fit=crop&w=1500&q=80"
+             class="img-fluid rounded shadow"
+             style="width:100%; height:300px; object-fit:cover;">
+    </div>
+
+    <!-- Input Form -->
+    <div class="card p-4 shadow">
+        <h5 class="mb-3">
+            Input All Medical Breast Cancer Features
+        </h5>
+
+        <form action="/predict" method="post">
+
+            <!-- ONE LINE FEATURES -->
+            <div class="feature-row mb-3">
+                {% for name in feature_names %}
+                    <input type="text"
+                           class="form-control"
+                           name="{{ name }}"
+                           value="{{ sample_data[loop.index0] }}"
+                           placeholder="{{ name }}"
+                           required>
+                {% endfor %}
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Submit
+            </button>
+
+        </form>
+    </div>
+
+    <!-- Result -->
+    {% if prediction_text %}
+    <div class="card result-card shadow">
+        <div class="card-body">
+            <h4 style="color: {{ color }};">
+                {{ prediction_text }}
+            </h4>
+            <p class="mt-2">
+                Prediction Confidence: {{ probability }}%
+            </p>
+        </div>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
